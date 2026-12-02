@@ -1,31 +1,33 @@
-# Reflection 05 - Normalization and denormalization
+# Module 05 · Reflection
 
-Technical draft prepared with AI assistance. Add personal observations after reviewing the experiments.
+**Normalization and Denormalization** · [Module work](../Module05/README.md)
+
+---
 
 ## Take-away
 
-The schema can keep transactional facts in 3NF while serving a separate reporting table. The site-change experiment makes the maintenance cost visible.
+I learned why it helps to keep machine details in their own table. When a machine changed location, one row changed in 3NF. In the reporting table, the same change affected 4,000 rows. The reporting query was faster, but the 3NF query was already fast enough for this dashboard.
 
 ## What was good?
 
-The [benchmark](../Module05/benchmark-results.md) compares equal dashboard results and records the access plans alongside the timing samples.
+The machine location example made the difference between the two designs easier to understand.
 
 ## What was difficult?
 
-Personal notes to add. The technical distinction to review is how a full index walk differs from an indexed lookup.
+I missed the Module 5 class and tried to study it on my own. At first, it felt quite a bit harder than the first four modules, and I had trouble getting started.
 
 ## Exploration and show stoppers
 
-The [notes](../Module05/normalization-notes.md#harvest) collect questions about the generator, current versus historical pricing and the role of the index.
+The report query ran faster without the machine index in this test. The query filtered by date, so the machine index did not help narrow down the rows. [Benchmark results](../Module05/benchmark-results.md)
 
 ## Interaction with peers and instructors
 
-Pending. Record the gate feedback, the memo question and the curiosity exchange here after discussing them.
+In the next class, my classmate Yara Ajak gave me a quick explanation of Module 5. That helped me understand the basics. We’re also working together on the final project. [Yara’s portfolio](https://github.com/yaAjak/Portfolio-Yara-Ajak)
 
 ## How did you verify AI suggestions?
 
-The [runner](../Module05/benchmark.py) verifies the full reconstructed row set and compares dashboard outputs before timing them. The five-row suggestion that a machine determines a technician fails on the larger fixture.
+AI suggested that each machine had one technician. That fit the five-row sample, but it didn’t hold up in the larger dataset. The benchmark script also checked that both queries returned the same results before comparing their speed.
 
 ## Help and extra work
 
-AI assistance supported the implementation and checks. The optional wider SQLite query and DuckDB comparison are recorded with the benchmark. Add any help exchanged with classmates after the session.
+I used AI to help with the code and the checks. The benchmark also includes a wider SQLite query and a short DuckDB comparison.
