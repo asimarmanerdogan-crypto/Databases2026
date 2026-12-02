@@ -1,4 +1,8 @@
-# Reflection 02 - Data contracts and legacy schemas
+# Module 02 · Reflection
+
+**Data Contracts and Legacy Schemas** · [Module work](../Module02-Restyle/README.md)
+
+---
 
 ## Take-away
 
