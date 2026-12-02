@@ -22,7 +22,9 @@ The index experiments were interesting because adding an index could also make a
 
 ## Interaction with peers and instructors
 
-I worked with Habiba and discussed the module with another pod in person. We helped each other with the material. I still need to write down the specific points from that discussion.
+I met Habiba, Mohammed and Yara Ajak at the library over the weekend. Mohammed and Yara are also on my final project team. We asked each other about the parts we found difficult and explained what we understood. When someone got stuck, we helped them work through it.
+
+After Module 3, Habiba and I spent a long time on Discord preparing for the first checkpoint. We went through Modules 1, 2 and 3 together and practised explaining what each module was about and what we had done, so we were ready to present our work.
 
 ## How did you verify AI suggestions?
 
