@@ -1,4 +1,8 @@
-# Module 01 - Reflection
+# Module 01 · Reflection
+
+**Introduction and Local-First** · [Module work](../Module01-Restyle/README.md)
+
+---
 
 ## Take-away
 
