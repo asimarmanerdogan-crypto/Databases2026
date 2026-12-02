@@ -1,5 +1,8 @@
-# Reflection 04 - Data integrity and triggers
+# Module 04 · Reflection
 
+**Data Integrity, Constraints and Triggers** · [Module work](../Module04-Restyle/README.md)
+
+---
 
 ## Take-away
 
