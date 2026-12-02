@@ -1,4 +1,8 @@
-# Reflection 03 - SQL and query profiling
+# Module 03 · Reflection
+
+**SQL and Query Profiling** · [Module work](../Module03-Restyle/README.md)
+
+---
 
 ## Take-away
 
