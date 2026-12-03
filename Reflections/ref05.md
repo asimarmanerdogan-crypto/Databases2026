@@ -1,12 +1,28 @@
-# Module 05 · Reflection
+<p align="center">
+  <a href="../Module05/README.md"><img src="../Module05/assets/module05-banner.svg" alt="Module 05 banner" width="100%"></a>
+</p>
 
-**Normalization and Denormalization** · [Module work](../Module05/README.md)
+<p align="center"><sub>DATABASES 2026 &nbsp; / &nbsp; MODULE 05 &nbsp; / &nbsp; REFLECTION</sub></p>
+
+<h1 align="center">Normalization and Denormalization</h1>
+
+<table align="center">
+  <tr>
+    <td align="center"><strong>1 row</strong><br><sub>3NF update</sub></td>
+    <td align="center"><strong>4,000 rows</strong><br><sub>reporting update</sub></td>
+    <td align="center"><strong>30 s</strong><br><sub>dashboard refresh</sub></td>
+  </tr>
+</table>
+
+<p align="center"><a href="../Module05/README.md">Module work</a> &nbsp; · &nbsp; <a href="../README.md">Portfolio</a></p>
 
 ---
 
 ## Take-away
 
 I would keep the 3NF design for this dashboard. If a machine moves, I only have to update one row. In the reporting table, the same change affects 4,000 rows. The reporting query was faster, but the dashboard refreshes every 30 seconds, so I think keeping the machine information in one place is worth the small difference in query time.
+
+![Flat and normalized schemas side by side](../Module05/assets/schema-comparison.svg)
 
 ## What was good?
 
