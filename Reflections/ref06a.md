@@ -26,6 +26,10 @@ Adding or updating a few records and scanning a large dataset to build a report 
 
 ![Analytical benchmark overview](../Module06a/assets/analytical-evidence.svg)
 
+## What did the speedup mean in practice?
+
+On the two-million-row monthly report, the median run took about **1.49 seconds in SQLite** and **46 milliseconds in DuckDB over Parquet**. A roughly **33× speedup** sounds huge, but the time saved on one run was about **1.45 seconds**. If the report runs only once a month, I’d ask whether that saving is worth keeping a separate Parquet copy up to date. If it runs often, the savings can add up.
+
 ## How did I check the results?
 
 For a fair comparison, both engines need to do the same work. Before comparing the times, I checked that they returned the same groups and values. I also learned that if the report uses a copy of the data, it helps to show when that copy was last updated. [Measurements and notes](../Module06a/duckdb-notes.md)
