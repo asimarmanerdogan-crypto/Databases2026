@@ -1,6 +1,20 @@
-# Module 06b · Reflection
+<p align="center">
+  <a href="../Module06b/README.md"><img src="../Module06b/assets/module06b-banner.svg" alt="Module 06b banner" width="100%"></a>
+</p>
 
-**Polyglot Persistence** · [Module work](../Module06b/README.md)
+<p align="center"><sub>DATABASES 2026 &nbsp; / &nbsp; MODULE 06B &nbsp; / &nbsp; REFLECTION</sub></p>
+
+<h1 align="center">Polyglot Persistence</h1>
+
+<table align="center">
+  <tr>
+    <td align="center"><strong>2</strong><br><sub>SQLite connections</sub></td>
+    <td align="center"><strong>JSON</strong><br><sub>flexible fields</sub></td>
+    <td align="center"><strong>20,000</strong><br><sub>session keys</sub></td>
+  </tr>
+</table>
+
+<p align="center"><a href="../Module06b/README.md">Module work</a> &nbsp; · &nbsp; <a href="../README.md">Portfolio</a></p>
 
 ---
 
@@ -9,6 +23,8 @@
 Module 5 taught me to weigh faster reads against the cost of updating duplicated data. In Module 6a, I saw how much the database engine matters when scanning large amounts of data. In Module 6b, I learned to think about how I store data based on what the application needs to do with it.
 
 JSON was the part that stood out to me. If only some records need a new field, I can put it in a JSON column without changing the table each time. That flexibility needs some rules. If the same field ends up with different names or types, the data can quickly become hard to query and maintain.
+
+![SQLite, JSON indexing and session storage overview](../Module06b/assets/persistence-evidence.svg)
 
 ## What happened with concurrent writes?
 
