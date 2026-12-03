@@ -27,7 +27,7 @@ The Python version is set in .python-version and the packages are locked in uv.l
 
 ## My pod
 
-I started the course working with [Habiba Darwish](https://github.com/Habiba-AladdinDarwish/Darwish_Databases_C2026). [Asmin Metin](https://github.com/asminmetin/databases-portfolio) and [Gülnisa Koçu](https://github.com/gulnisakocu-rgb/Portfolio) joined our pod later. We also discussed Modules 2 and 3 with another pod in person. Habiba's portfolio is private and requires access.
+I started the course working with [Habiba Darwish](https://github.com/Habiba-AladdinDarwish/Darwish_Databases_C2026). Then [Asmin Metin](https://github.com/asminmetin/databases-portfolio) and [Gülnisa Koçu](https://github.com/gulnisakocu-rgb/Portfolio) joined our pod as well. We also discussed Modules 2 and 3 with another pod in person.
 
 ## Final project team
 
