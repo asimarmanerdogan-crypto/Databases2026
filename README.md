@@ -37,9 +37,3 @@ For the final project, our pod joined forces with Yara Ajak's pod. Alongside Hab
 - **Muhammad Ajak** · [Course portfolio](https://github.com/Spoooookzy/Mwahhh)
 - **Muhammad Ubaid Ur Rehman** · [Course portfolio](https://github.com/AligatorTwin/Database)
 
-## Still to finish
-
-- A follow-up discussion with Habiba about the portfolio review.
-- A short record of the main points from the Module 3 pod discussion. The [Module 2 discussion and shared diagram](Module02-Restyle/study-log.md#agreed-learning-pod-discussion) are documented.
-
-SQL Island is completed, with [answers, certificate and a completion screenshot](Module01-Restyle/sql-island.md).
