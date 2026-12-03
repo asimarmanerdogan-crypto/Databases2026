@@ -6,7 +6,7 @@
 
 ## Take-away
 
-I learned why it helps to keep machine details in their own table. When a machine changed location, one row changed in 3NF. In the reporting table, the same change affected 4,000 rows. The reporting query was faster, but the 3NF query was already fast enough for this dashboard.
+I would keep the 3NF design for this dashboard. If a machine moves, I only have to update one row. In the reporting table, the same change affects 4,000 rows. The reporting query was faster, but the dashboard refreshes every 30 seconds, so I think keeping the machine information in one place is worth the small difference in query time.
 
 ## What was good?
 
@@ -18,11 +18,11 @@ I missed the Module 5 class and tried to study it on my own. At first, it felt q
 
 ## Exploration and show stoppers
 
-The report query ran faster without the machine index in this test. The query filtered by date, so the machine index did not help narrow down the rows. [Benchmark results](../Module05/benchmark-results.md)
+What surprised me most was that removing the machine index made the reporting query faster. I usually think of indexes as a way to speed things up. This query filtered by date, so the machine index did little to narrow down the rows. I liked seeing that an index can add extra work when it does not help the query find the rows it needs. I think this way of looking at trade-offs will be useful when we make design decisions for our final project. [Benchmark results](../Module05/benchmark-results.md)
 
 ## Interaction with peers and instructors
 
-In the next class, my classmate Yara Ajak gave me a quick explanation of Module 5. That helped me understand the basics. We’re also working together on the final project. [Yara’s portfolio](https://github.com/yaAjak/Portfolio-Yara-Ajak)
+In the next class, my classmate Yara Ajak gave me a quick explanation of Module 5. Her explanation helped me understand the basic idea of normalization and denormalization. We’re also working together on the final project. [Yara’s portfolio](https://github.com/yaAjak/Portfolio-Yara-Ajak)
 
 ## How did you verify AI suggestions?
 
