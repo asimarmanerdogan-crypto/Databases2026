@@ -9,3 +9,7 @@ __pycache__/
 
 # generated synthetic telemetry; recreate with the committed generator
 Module01-Restyle/telemetry.csv
+
+.vs/
+/cleaned_uguisu.csv
+/uguisu.db
