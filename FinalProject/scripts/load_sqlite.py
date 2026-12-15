@@ -7,7 +7,7 @@ from contextlib import closing
 from datetime import date
 from pathlib import Path
 
-SCHEMA = Path(__file__).with_name("schema.sql")
+SCHEMA = Path(__file__).resolve().parents[1] / "database" / "schema.sql"
 COLUMNS = (
     "session_date",
     "panel_id",

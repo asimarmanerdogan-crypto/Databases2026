@@ -8,9 +8,9 @@ The source workbook is `data/UGUISU.xlsx` in the repository. Install uv and use 
 
 ```sh
 mkdir rebuild
-uv run --script ingest.py data/UGUISU.xlsx --output rebuild/cleaned_uguisu.csv
-uv run --no-project python load_sqlite.py rebuild/cleaned_uguisu.csv --db rebuild/uguisu.db
-uv run --no-project python export_dashboard.py --db rebuild/uguisu.db --output-dir rebuild
+uv run --script scripts/ingest.py data/UGUISU.xlsx --output rebuild/cleaned_uguisu.csv
+uv run --no-project python scripts/load_sqlite.py rebuild/cleaned_uguisu.csv --db rebuild/uguisu.db
+uv run --no-project python scripts/export_dashboard.py --db rebuild/uguisu.db --output-dir rebuild
 ```
 
 Choose a fresh database path when rebuilding from an updated workbook. The loader updates matching records in existing databases. Obtain the workbook from the [project data folder](https://github.com/asimarmanerdogan-crypto/Databases2026/tree/main/FinalProject/data).
@@ -29,17 +29,19 @@ Excel rows 1103–1112 on 10 April have no timestamp. Across the accepted readin
 
 ## Dashboard files
 
+Dashboard consumers should load the CSVs from `FinalProject/dashboard_data/`. The checked-in SQLite database and normalized measurements live in `FinalProject/database/`.
+
 | File | Rows | Purpose |
 |---|---:|---|
-| `panel_timeseries.csv` | 16,300 | All scoped measurements and their Type 2 status |
-| `type2_readings.csv` | 1,758 | Flagged measurements, the three timestamps and voltages, central current, rule and group ID |
-| `type2_groups.csv` | 25 | Consecutive flagged groups, their time bounds, counts and elapsed spans |
+| [`panel_timeseries.csv`](dashboard_data/panel_timeseries.csv) | 16,300 | All scoped measurements and their Type 2 status |
+| [`type2_readings.csv`](dashboard_data/type2_readings.csv) | 1,758 | Flagged measurements, the three timestamps and voltages, central current, rule and group ID |
+| [`type2_groups.csv`](dashboard_data/type2_groups.csv) | 25 | Consecutive flagged groups, their time bounds, counts and elapsed spans |
 
 The three status values are `flagged`, `conditions_not_met`, and `not_evaluable`. Missing required neighbours or sensor values make a measurement unevaluable. A present neighbour with a gap other than five seconds fails the time condition. Group IDs contain the session date, panel and first flagged second. The elapsed span is end minus start, so a group with one reading has a zero-second span.
 
 ## Validation results
 
-Run the SQL checks from the repository root with `python FinalProject/test_sql.py`.
+Run the SQL checks from the repository root with `python FinalProject/tests/test_sql.py`.
 
 | Session | Type 2 readings across all panels | Consecutive groups |
 |---|---:|---:|

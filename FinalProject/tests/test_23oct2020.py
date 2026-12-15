@@ -1,19 +1,31 @@
 import pandas as pd
 from pathlib import Path
 
-path = Path(__file__).parent / "data" / "UGUISU.xlsx"
-SHEET = "10 April 2021"   # the 23 Oct script uses sheet 0 = "23 October 2020"
+path = Path(__file__).resolve().parents[1] / "data" / "UGUISU.xlsx"
+
+# Read only the first collection session
+df = pd.read_excel(path, sheet_name=0)
+
+print("Collection date: 23 October 2020")
+print("Number of rows:", len(df))
+print("Number of columns:", len(df.columns))
+
+print(df.head())
+
+import pandas as pd
+from pathlib import Path
+
+path = Path(__file__).resolve().parents[1] / "data" / "UGUISU.xlsx"
 
 print("Reading Excel file...", flush=True)
 
-df = pd.read_excel(path, sheet_name=SHEET)
+df = pd.read_excel(path, sheet_name=0)
 
-print(f"\n=== UGUISU: {SHEET} ===")
+print("\n=== UGUISU: 23 October 2020 ===")
 
 # 1. Dataset dimensions
 print("Total rows:", len(df))
 print("Total columns:", len(df.columns))
-print(df.head())
 
 # 2. Missing values
 missing = df.isna().sum()

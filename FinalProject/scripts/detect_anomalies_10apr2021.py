@@ -1,12 +1,12 @@
 import pandas as pd
 from pathlib import Path
 
-base = Path(__file__).parent
+base = Path(__file__).resolve().parents[1]
 
 # Read April 2021 dataset
 df = pd.read_excel(
     base / "data" / "UGUISU.xlsx",
-    sheet_name="13 Feb 2021"
+    sheet_name="10 April 2021"
 )
 
 # Define all five solar panels
@@ -22,7 +22,7 @@ panels = {
 t = pd.to_numeric(df["Time Stamp"], errors="coerce")
 
 # Only rows with a timestamp count as measurements
-# (the February sheet has none)
+# (the April sheet has 10 rows without a timestamp at the end)
 measured = int(t.notna().sum())
 
 # Check valid consecutive timestamps
@@ -38,7 +38,7 @@ valid_sequence = (
 
 all_anomalies = []
 
-print("=== UGUISU: 13 Feb 2021 ===")
+print("=== UGUISU: 10 April 2021 ===")
 print("Total rows:", len(df))
 print("Rows with timestamp:", measured)
 
@@ -68,7 +68,7 @@ for panel_id, suffix in panels.items():
 
     results = pd.DataFrame({
         "satellite": "UGUISU",
-        "collection_date": "2021-02-13",
+        "collection_date": "2021-04-10",
         "panel_id": panel_id,
         "timestamp_s": t,
         "previous_voltage_mv": v.shift(1),
@@ -94,7 +94,7 @@ final_results = pd.concat(
 )
 
 # Export combined CSV
-output = base / "data" / "anomalies_13feb2021.csv"
+output = base / "data" / "anomalies_10apr2021.csv"
 
 final_results.to_csv(output, index=False)
 

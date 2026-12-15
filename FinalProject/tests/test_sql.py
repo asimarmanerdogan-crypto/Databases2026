@@ -1,4 +1,4 @@
-"""Run the UGUISU SQLite checks with python FinalProject/test_sql.py."""
+"""Run the UGUISU SQLite checks with python FinalProject/tests/test_sql.py."""
 
 import csv
 import sqlite3
@@ -9,7 +9,7 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
-PROJECT = Path(__file__).resolve().parent
+PROJECT = Path(__file__).resolve().parents[1]
 SESSION = "2021-02-13"
 INSERT = "INSERT INTO panel_readings VALUES (?, ?, ?, ?, ?, ?)"
 
@@ -20,7 +20,7 @@ class SqlRuleTests(unittest.TestCase):
         self.addCleanup(self.db.close)
         self.db.execute("PRAGMA foreign_keys = ON")
         for filename in ("schema.sql", "dashboard.sql"):
-            self.db.executescript((PROJECT / filename).read_text(encoding="utf-8"))
+            self.db.executescript((PROJECT / "database" / filename).read_text(encoding="utf-8"))
         self.db.execute("INSERT INTO measurement_sessions VALUES (?)", (SESSION,))
 
     def test_type2_boundaries(self):
@@ -64,8 +64,8 @@ class ProjectDataTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             database = Path(folder) / "reload.db"
             command = [
-                sys.executable, str(PROJECT / "load_sqlite.py"),
-                str(PROJECT / "cleaned_uguisu.csv"), "--db", str(database),
+                sys.executable, str(PROJECT / "scripts" / "load_sqlite.py"),
+                str(PROJECT / "database" / "cleaned_uguisu.csv"), "--db", str(database),
             ]
             for load in (1, 2):
                 with self.subTest(load=load):
@@ -85,7 +85,7 @@ class ProjectDataTests(unittest.TestCase):
         exports = ("panel_timeseries.csv", "type2_readings.csv", "type2_groups.csv")
         for index, filename in enumerate(exports):
             with self.subTest(file=filename):
-                with (PROJECT / filename).open(encoding="utf-8", newline="") as source:
+                with (PROJECT / "dashboard_data" / filename).open(encoding="utf-8", newline="") as source:
                     rows = list(csv.DictReader(source))
                 self.assertEqual({row["session_date"] for row in rows}, set(expected))
                 for date, counts in expected.items():
@@ -95,7 +95,7 @@ class ProjectDataTests(unittest.TestCase):
                         self.assertEqual({row["panel_id"] for row in session_rows}, panels, date)
 
     def test_published_results(self):
-        uri = (PROJECT / "uguisu.db").as_uri() + "?mode=ro"
+        uri = (PROJECT / "database" / "uguisu.db").as_uri() + "?mode=ro"
         scopes = (
             ("2021-02-13", "+Y", 589, 7),
             ("2021-04-10", "+Y", 598, 6),

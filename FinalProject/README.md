@@ -30,26 +30,26 @@ We begin with three measurement sessions contained in the `UGUISU.xlsx` file. Ea
 
 The importer checks for repeated combinations of session date, panel ID, and elapsed time. It reports 10 rows without timestamps in the 10 April 2021 sheet and skips them when exporting the CSV. All three sessions produce 16,300 panel readings.
 
-Download the linked workbook and run this command from the repository root:
+Use the workbook in the repository and run this command from the repository root:
 
 ```bash
-uv run --script FinalProject/ingest.py UGUISU.xlsx --output cleaned_uguisu.csv
+uv run --script FinalProject/scripts/ingest.py FinalProject/data/UGUISU.xlsx --output cleaned_uguisu.csv
 ```
 To check one session in detail, run its data check from the repository root, for example for 10 April 2021:
 
 ```bash
-uv run --with pandas --with openpyxl python FinalProject/test_10apr2021.py
+uv run --with pandas --with openpyxl python FinalProject/tests/test_10apr2021.py
 ```
 
 <h2 align="center">◈ <code>02</code> / Task status and evidence</h2>
 
 | Task | Evidence | Status |
 | --- | --- | --- |
-| 1 - Prepare telemetry | [Excel importer](ingest.py) and first sample below | Exported 16,300 readings. Verified session totals, unique keys, and identical output on rerun. |
-| 2 - Validate the Type 2 rule | [SQLite query](queries.sql) and sample below | Verified on 13 February and 10 April 2021. |
-| 3 - Import to SQLite | [Schema](schema.sql) and [CSV loader](load_sqlite.py) | Loading the February and April subset twice kept 10,905 readings. |
+| 1 - Prepare telemetry | [Excel importer](scripts/ingest.py) and first sample below | Exported 16,300 readings. Verified session totals, unique keys, and identical output on rerun. |
+| 2 - Validate the Type 2 rule | [SQLite query](database/queries.sql) and sample below | Verified on 13 February and 10 April 2021. |
+| 3 - Import to SQLite | [Schema](database/schema.sql) and [CSV loader](scripts/load_sqlite.py) | Loading the February and April subset twice kept 10,905 readings. |
 
-**10 April 2021 data check.** Result of [test_10apr2021.py](test_10apr2021.py), the same checks as [test_23oct2020.py](test_23oct2020.py):
+**10 April 2021 data check.** Result of [test_10apr2021.py](tests/test_10apr2021.py), the same checks as [test_23oct2020.py](tests/test_23oct2020.py):
 
 | Check | Result |
 | --- | ---: |
@@ -68,7 +68,7 @@ The 10 rows without a timestamp are Excel rows 1103–1112, at the end of the sh
 Load the generated CSV into SQLite from the repository root:
 
 ```bash
-uv run --no-project python FinalProject/load_sqlite.py cleaned_uguisu.csv --db uguisu.db
+uv run --no-project python FinalProject/scripts/load_sqlite.py cleaned_uguisu.csv --db uguisu.db
 ```
 
 The table below shows the first three `+Y` readings from 13 February 2021. The Type 2 query flagged the **5-second** reading. Both neighbours are five seconds away, all three voltages are between 2,000 and 3,000 mV, and the middle current is below 50 mA.
@@ -83,10 +83,10 @@ The query flagged 589 readings on 13 February and 598 on 10 April for the `+Y` p
 
 <h2 align="center">◈ <code>04</code> / Export the Type 2 results</h2>
 
-Use the [CSV exporter](export_anomalies.py) to save the `+Y` results for the February and April sessions:
+Use the [CSV exporter](scripts/export_anomalies.py) to save the `+Y` results for the February and April sessions:
 
 ```bash
-uv run --no-project python FinalProject/export_anomalies.py --db uguisu.db --session 2021-02-13 --session 2021-04-10 --output anomaly_results.csv
+uv run --no-project python FinalProject/scripts/export_anomalies.py --db uguisu.db --session 2021-02-13 --session 2021-04-10 --output anomaly_results.csv
 ```
 
 The export contains 1,187 flagged measurements. Each row includes the session date, panel ID, elapsed time in seconds, voltage in mV, and current in mA.
@@ -97,10 +97,10 @@ The export contains 1,187 flagged measurements. Each row includes the session da
 
 ## Dashboard data and verification
 
-The three dashboard CSVs cover all five panels in all three sessions. They contain 16,300 measurements, 1,758 Type 2 readings, and 25 consecutive groups. See the [SQL handoff](SQL_HANDOFF.md) for file descriptions and rebuild instructions.
+Read the three dashboard CSVs from [dashboard_data/](dashboard_data/). They cover all five panels in all three sessions. They contain 16,300 measurements, 1,758 Type 2 readings, and 25 consecutive groups. See the [SQL handoff](SQL_HANDOFF.md) for file descriptions and rebuild instructions.
 
 Run the SQL checks from the repository root:
 
 ```sh
-python FinalProject/test_sql.py
+python FinalProject/tests/test_sql.py
 ```

@@ -1,8 +1,8 @@
 import pandas as pd
 from pathlib import Path
 
-path = Path(__file__).parent / "data" / "UGUISU.xlsx"
-SHEET = "13 Feb 2021"   # the 23 Oct script uses sheet 0 = "23 October 2020"
+path = Path(__file__).resolve().parents[1] / "data" / "UGUISU.xlsx"
+SHEET = "10 April 2021"   # the 23 Oct script uses sheet 0 = "23 October 2020"
 
 print("Reading Excel file...", flush=True)
 

@@ -6,7 +6,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-VIEWS = Path(__file__).with_name("dashboard.sql")
+VIEWS = Path(__file__).resolve().parents[1] / "database" / "dashboard.sql"
 EXPORTS = {
     "panel_timeseries": (
         "SELECT session_date, panel_id, elapsed_seconds, voltage_mv, current_ma, "

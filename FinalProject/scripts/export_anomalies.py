@@ -7,7 +7,7 @@ from contextlib import closing
 from datetime import date
 from pathlib import Path
 
-QUERY_FILE = Path(__file__).with_name("queries.sql")
+QUERY_FILE = Path(__file__).resolve().parents[1] / "database" / "queries.sql"
 CSV_COLUMNS = ("session_date", "panel_id", "elapsed_seconds", "voltage_mv", "current_ma")
 
 

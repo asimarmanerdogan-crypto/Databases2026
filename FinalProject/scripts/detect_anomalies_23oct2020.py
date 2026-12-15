@@ -1,12 +1,13 @@
+
 import pandas as pd
 from pathlib import Path
 
-base = Path(__file__).parent
+base = Path(__file__).resolve().parents[1]
 
-# Read April 2021 dataset
+# Read October 2020 dataset
 df = pd.read_excel(
     base / "data" / "UGUISU.xlsx",
-    sheet_name="10 April 2021"
+    sheet_name=0
 )
 
 # Define all five solar panels
@@ -21,10 +22,6 @@ panels = {
 # Extract timestamps
 t = pd.to_numeric(df["Time Stamp"], errors="coerce")
 
-# Only rows with a timestamp count as measurements
-# (the April sheet has 10 rows without a timestamp at the end)
-measured = int(t.notna().sum())
-
 # Check valid consecutive timestamps
 unique = t.notna() & ~t.duplicated(keep=False)
 
@@ -38,9 +35,8 @@ valid_sequence = (
 
 all_anomalies = []
 
-print("=== UGUISU: 10 April 2021 ===")
-print("Total rows:", len(df))
-print("Rows with timestamp:", measured)
+print("=== UGUISU: 23 October 2020 ===")
+print("Total timestamps:", len(df))
 
 # Test each solar panel independently
 for panel_id, suffix in panels.items():
@@ -68,7 +64,7 @@ for panel_id, suffix in panels.items():
 
     results = pd.DataFrame({
         "satellite": "UGUISU",
-        "collection_date": "2021-04-10",
+        "collection_date": "2020-10-23",
         "panel_id": panel_id,
         "timestamp_s": t,
         "previous_voltage_mv": v.shift(1),
@@ -84,9 +80,9 @@ for panel_id, suffix in panels.items():
     all_anomalies.append(anomalies)
 
     print(f"\nPanel {panel_id}")
-    print("Measurements:", measured)
+    print("Measurements:", len(df))
     print("Anomaly candidates:", len(anomalies))
-    print(f"Flagged percentage: {len(anomalies)/measured*100:.2f}%")
+    print(f"Flagged percentage: {len(anomalies)/len(df)*100:.2f}%")
 
 # Combine results from all five panels
 final_results = pd.concat(
@@ -94,12 +90,12 @@ final_results = pd.concat(
 )
 
 # Export combined CSV
-output = base / "data" / "anomalies_10apr2021.csv"
+output = base / "data" / "anomalies_23oct2020.csv"
 
 final_results.to_csv(output, index=False)
 
 print("\n=== FINAL RESULTS ===")
 print("Total panels tested:", len(panels))
-print("Total panel measurements:", measured * len(panels))
+print("Total panel measurements:", len(df) * len(panels))
 print("Total anomaly candidates:", len(final_results))
 print("Results saved to:", output)
