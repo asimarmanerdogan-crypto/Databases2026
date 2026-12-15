@@ -1,6 +1,6 @@
 # UGUISU telemetry and Type 2 detection
 
-The SQLite database contains all three sessions and all five panels. The dashboard CSVs cover all five panels on 23 October 2020 and +Y on 13 February and 10 April 2021.
+The SQLite database contains all three sessions and all five panels. The dashboard CSVs cover all five panels in all three sessions.
 
 ## Rebuild
 
@@ -31,13 +31,25 @@ Excel rows 1103–1112 on 10 April have no timestamp. Across the accepted readin
 
 | File | Rows | Purpose |
 |---|---:|---|
-| `panel_timeseries.csv` | 7,576 | All scoped measurements and their Type 2 status |
-| `type2_readings.csv` | 1,743 | Flagged measurements, the three timestamps and voltages, central current, rule and group ID |
-| `type2_groups.csv` | 20 | Consecutive flagged groups, their time bounds, counts and elapsed spans |
+| `panel_timeseries.csv` | 16,300 | All scoped measurements and their Type 2 status |
+| `type2_readings.csv` | 1,758 | Flagged measurements, the three timestamps and voltages, central current, rule and group ID |
+| `type2_groups.csv` | 25 | Consecutive flagged groups, their time bounds, counts and elapsed spans |
 
 The three status values are `flagged`, `conditions_not_met`, and `not_evaluable`. Missing required neighbours or sensor values make a measurement unevaluable. A present neighbour with a gap other than five seconds fails the time condition. Group IDs contain the session date, panel and first flagged second. The elapsed span is end minus start, so a group with one reading has a zero-second span.
 
 ## Validation results
+
+Run the SQL checks from the repository root with `python FinalProject/test_sql.py`.
+
+| Session | Type 2 readings across all panels | Consecutive groups |
+|---|---:|---:|
+| 2020-10-23 | 556 | 7 |
+| 2021-02-13 | 594 | 9 |
+| 2021-04-10 | 608 | 9 |
+
+The SQL results match the three session reference CSVs by date, panel and second. For February, the five additional readings are on −Z. For April, nine additional readings are on +X and one is on +Z.
+
+### +Y checks for February and April
 
 | Session | Type 2 readings | Consecutive groups | All readings at 4.66 mA | Flagged at 4.66 mA |
 |---|---:|---:|---:|---:|

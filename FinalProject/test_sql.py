@@ -1,5 +1,6 @@
 """Run the UGUISU SQLite checks with python FinalProject/test_sql.py."""
 
+import csv
 import sqlite3
 import subprocess
 import sys
@@ -74,12 +75,33 @@ class ProjectDataTests(unittest.TestCase):
                         count = db.execute("SELECT COUNT(*) FROM panel_readings").fetchone()[0]
                     self.assertEqual(count, 16300)
 
+    def test_dashboard_exports_cover_all_panels(self):
+        panels = {"+X", "-X", "+Y", "+Z", "-Z"}
+        expected = {
+            "2020-10-23": (5395, 556, 7),
+            "2021-02-13": (5400, 594, 9),
+            "2021-04-10": (5505, 608, 9),
+        }
+        exports = ("panel_timeseries.csv", "type2_readings.csv", "type2_groups.csv")
+        for index, filename in enumerate(exports):
+            with self.subTest(file=filename):
+                with (PROJECT / filename).open(encoding="utf-8", newline="") as source:
+                    rows = list(csv.DictReader(source))
+                self.assertEqual({row["session_date"] for row in rows}, set(expected))
+                for date, counts in expected.items():
+                    session_rows = [row for row in rows if row["session_date"] == date]
+                    self.assertEqual(len(session_rows), counts[index], date)
+                    if filename == "panel_timeseries.csv":
+                        self.assertEqual({row["panel_id"] for row in session_rows}, panels, date)
+
     def test_published_results(self):
         uri = (PROJECT / "uguisu.db").as_uri() + "?mode=ro"
         scopes = (
             ("2021-02-13", "+Y", 589, 7),
             ("2021-04-10", "+Y", 598, 6),
             ("2020-10-23", None, 556, 7),
+            ("2021-02-13", None, 594, 9),
+            ("2021-04-10", None, 608, 9),
         )
         with closing(sqlite3.connect(uri, uri=True)) as db:
             self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))

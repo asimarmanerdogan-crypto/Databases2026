@@ -94,3 +94,13 @@ The export contains 1,187 flagged measurements. Each row includes the session da
 ---
 
 <sub>FINAL PROJECT / UGUISU TELEMETRY</sub>
+
+## Dashboard data and verification
+
+The three dashboard CSVs cover all five panels in all three sessions. They contain 16,300 measurements, 1,758 Type 2 readings, and 25 consecutive groups. See the [SQL handoff](SQL_HANDOFF.md) for file descriptions and rebuild instructions.
+
+Run the SQL checks from the repository root:
+
+```sh
+python FinalProject/test_sql.py
+```
